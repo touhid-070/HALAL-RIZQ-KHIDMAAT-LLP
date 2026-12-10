@@ -1,5 +1,5 @@
--- Halal Rizq Khidmaat LLP : database schema (SQLite). Runs automatically on server start.
--- A MySQL version is in schema-mysql.sql
+-- Previous SQLite schema, retained as the source for one-time data migration.
+-- The running server uses schema-mysql.sql.
 
 CREATE TABLE IF NOT EXISTS users (
   id            INTEGER PRIMARY KEY AUTOINCREMENT,

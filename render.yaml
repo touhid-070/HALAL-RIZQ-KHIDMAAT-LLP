@@ -6,15 +6,19 @@ services:
     region: singapore
     buildCommand: npm install
     startCommand: npm start
-    disk:
-      name: halal-rizq-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: NODE_ENV
         value: production
-      - key: DB_FILE
-        value: /var/data/halal.db
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_PORT
+        value: "3306"
+      - key: MYSQL_DATABASE
+        sync: false
+      - key: MYSQL_USER
+        sync: false
+      - key: MYSQL_PASSWORD
+        sync: false
       - key: BASE_URL
         value: https://halalrizqkhidmaat.com
       - key: AUTH_SECRET

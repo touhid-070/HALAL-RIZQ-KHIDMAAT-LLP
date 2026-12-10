@@ -6,7 +6,11 @@
   "engines": {
     "node": "22.x"
   },
-  "scripts": { "start": "node server.js", "dev": "node --watch server.js" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "migrate:sqlite": "node scripts/migrate-sqlite-to-mysql.js"
+  },
   "dependencies": {
     "bcryptjs": "2.4.3",
     "better-sqlite3": "11.5.0",
@@ -16,6 +20,7 @@
     "express-rate-limit": "7.4.1",
     "helmet": "8.0.0",
     "jsonwebtoken": "9.0.2",
+    "mysql2": "^3.26.6",
     "pdf-lib": "1.17.1",
     "qrcode": "1.5.4"
   }
