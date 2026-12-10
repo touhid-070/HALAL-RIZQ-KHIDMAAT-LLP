@@ -14,6 +14,16 @@
 <div class="container" style="padding-top:32px">
   <h1>Fee structure</h1>
   <div class="cards" id="fee-cards"><p>Loading fees...</p></div>
+  <div class="panel">
+    <h2 style="margin-top:0">Bank Details</h2>
+    <dl class="details">
+      <dt>Bank name</dt><dd>IndusInd Bank</dd>
+      <dt>Account no.</dt><dd>257549167651</dd>
+      <dt>IFSC code</dt><dd>INDB0001581</dd>
+      <dt>Account holder</dt><dd>HALAL RIZQ KHIDMAAT</dd>
+      <dt>Account type</dt><dd>Current Account</dd>
+    </dl>
+  </div>
   <div class="panel" style="max-width:none;margin:16px 0">
     <h2 style="margin-top:0">Estimate your fee</h2>
     <div id="estimator">
@@ -22,7 +32,7 @@
       <label style="font-weight:400;display:inline-block"><input type="radio" name="mode" value="renewal" style="width:auto"> Renewal</label>
       <div class="row">
         <div><label for="products">Number of products</label><input id="products" type="number" min="1" value="5"></div>
-        <div><label for="audits">Number of audits</label><input id="audits" type="number" min="1" value="1"></div>
+        <div><label for="auditors">Number of auditors</label><input id="auditors" type="number" min="1" value="1"></div>
       </div>
     </div>
     <div class="alert success fee-total" id="estimate"></div>

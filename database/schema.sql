@@ -57,5 +57,5 @@ INSERT OR IGNORE INTO fees (key,label,amount) VALUES
   ('per_product_fee','Registration: fee per product',800),
   ('renewal_fee','Renewal fee',20000),
   ('renewal_per_product_fee','Renewal: fee per product',500),
-  ('audit_fee','Audit fee (per audit)',2000),
+  ('audit_fee','Audit fee (per auditor)',2000),
   ('gst_percent','GST percent',18);

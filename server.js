@@ -34,6 +34,11 @@ if (db.pragma("user_version", { simple: true }) < 1) {
   db.pragma("user_version = 1");
 }
 
+if (db.pragma("user_version", { simple: true }) < 2) {
+  db.prepare("UPDATE fees SET label='Audit fee (per auditor)' WHERE key='audit_fee' AND label='Audit fee (per audit)'").run();
+  db.pragma("user_version = 2");
+}
+
 // Create the first admin account if none exists
 if (!db.prepare("SELECT 1 FROM users WHERE role='admin'").get()) {
   const email = (process.env.ADMIN_EMAIL || "admin@halalrizq.in").toLowerCase();

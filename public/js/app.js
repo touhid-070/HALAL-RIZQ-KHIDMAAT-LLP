@@ -7,7 +7,7 @@ const COMPANY = {
   tagline: "Halal Certification Services",
   llpNo: "ADE-1846",
   gstNo: "27AAUFH2051G1ZA",
-  address: ["4, Floor-GR, Plot 92, Aminabai Building", "Barkat Ali Virani Path", "Mumbai, Maharashtra - 400008"],
+  address: ["90/92 Bulding GROUND FLOOR ROOM NO.4  BARKAT ALI VIRANI MARG (HUJRAMOHALLA)", "Near TOW TANK MUMBAI 400 008"],
   landline: "+91-22-23423435",
   mobile: "9833100116",
   mobileShow: "+91 98331 00116",
