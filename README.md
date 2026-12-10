@@ -20,7 +20,7 @@ npm start
 3. Open http://localhost:3000. Log in at /login with the admin email and password from `.env`, then open **Admin** in the menu.
 
 ## Before going live
-1. Edit `.env`: set a long random `AUTH_SECRET`, a strong `ADMIN_PASSWORD` (change it BEFORE the first start; the admin is created once), and `BASE_URL` to your real domain (https://yourdomain.com). `BASE_URL` is printed in every certificate QR code.
+1. Edit `.env`: set a long random `AUTH_SECRET`, a strong `ADMIN_PASSWORD` (change it BEFORE the first start; the admin is created once), and set `BASE_URL` to `https://halalrizqkhidmaat.com`. `BASE_URL` is printed in every certificate QR code.
 2. Use HTTPS and set `NODE_ENV=production` so login cookies are marked secure.
 3. Back up `database/halal.db` regularly. It holds all users, applications and certificates.
 4. Hosting: any Node host works (a VPS, Render, Railway, etc.). Use a disk that persists, because SQLite stores its data in a file.
