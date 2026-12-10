@@ -5,11 +5,10 @@
 const COMPANY = {
   name: "HALAL RIZQ KHIDMAAT LLP",
   tagline: "Halal Certification Services",
-  type: "Limited Liability Partnership",
-  udyam: "UDYAM-MH-19-0481724",
-  enterprise: "Micro Enterprise (Services)",
-  incorporated: "16 November 2026",
+  llpNo: "ADE-1846",
+  gstNo: "27AAUFH2051G1ZA",
   address: ["4, Floor-GR, Plot 92, Aminabai Building", "Barkat Ali Virani Path", "Mumbai, Maharashtra - 400008"],
+  landline: "+91-22-23423435",
   mobile: "9833100116",
   mobileShow: "+91 98331 00116",
   email: "halalrizqkhidmaat@gmail.com",
@@ -95,7 +94,7 @@ function renderChrome(user) {
         <div>
           <h3>${esc(COMPANY.name)}</h3>
           <p>${esc(COMPANY.tagline)}. Apply online, track and verify Halal certificates.</p>
-          <p>${esc(COMPANY.type)}<br>Udyam Registration No.: ${esc(COMPANY.udyam)}<br>${esc(COMPANY.enterprise)}<br>Date of incorporation: ${esc(COMPANY.incorporated)}</p>
+          <p>LLP NO. ${esc(COMPANY.llpNo)} |<br>GST No.: ${esc(COMPANY.gstNo)}</p>
         </div>
         <div>
           <h3>Registered office</h3>
@@ -103,7 +102,8 @@ function renderChrome(user) {
         </div>
         <div>
           <h3>Contact us</h3>
-          <p>Mobile: <a href="tel:+91${COMPANY.mobile}">${esc(COMPANY.mobileShow)}</a><br>
+          <p>Phone: <a href="tel:${COMPANY.landline}">${esc(COMPANY.landline)}</a><br>
+          Mobile: <a href="tel:+91${COMPANY.mobile}">${esc(COMPANY.mobileShow)}</a><br>
           Email: <a href="mailto:${COMPANY.email}">${esc(COMPANY.email)}</a></p>
         </div>
         <div>
