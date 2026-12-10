@@ -2,7 +2,7 @@
    Colours come from the logo: green (Halal seal), gold (seal border), blue and orange-red (logo). */
 :root{
   --green:#0a5a2e; --green-dark:#063d1f; --gold:#b8892b; --blue:#0b5aa8; --red:#c63a14;
-  --ink:#17201a; --muted:#5d6a61; --line:#d9e1db; --bg:#f5f8f5; --card:#ffffff;
+  --logo-h:54px; --ink:#17201a; --muted:#5d6a61; --line:#d9e1db; --bg:#f5f8f5; --card:#ffffff;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -14,24 +14,40 @@ a{color:var(--blue)}
 .container{max-width:1080px;margin:0 auto;padding:0 20px}
 
 /* Header */
-.site-header{background:#fff;border-bottom:3px solid var(--green);position:sticky;top:0;z-index:20}
+.site-header{background:#fff;border-bottom:3px solid var(--green)}
 .topbar{background:var(--green-dark);color:#d5e6da;font-size:.85rem}
 .topbar .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:5px;padding-bottom:5px}
 .topbar a{color:#fff;text-decoration:none}.topbar a:hover{text-decoration:underline}
 .topbar .sep{margin:0 10px;opacity:.5}
 .header-main{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--green-dark)}
-.brand img{height:54px;width:auto;display:block}
+.brand img{height:var(--logo-h);width:auto;display:block}
 .brand-text{display:flex;flex-direction:column;line-height:1.2}
-.brand-text strong{font-family:Georgia,"Times New Roman",serif;font-size:1.3rem;letter-spacing:.02em;color:var(--green-dark)}
-.brand-text small{color:var(--muted);font-size:.85rem}
+.brand-text strong{font-family:Georgia,"Times New Roman",serif;font-size:1.15rem;letter-spacing:.02em;color:var(--green-dark)}
+.brand-text small,.urdu-brand small{font-family:Georgia,"Times New Roman",serif;color:var(--green-dark);font-size:.85rem;font-weight:600}
 @media(max-width:560px){.brand-text strong{font-size:1rem}.topbar .container>span:first-child{display:none}.topbar .container{justify-content:center}}
-.site-nav{margin-left:auto;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
-.site-nav a,.site-nav button{padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--ink);font:inherit;background:none;border:0;cursor:pointer}
+.site-nav{margin-left:0;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.site-nav a,.site-nav button{padding:8px 9px;white-space:nowrap;border-radius:6px;text-decoration:none;color:var(--ink);font:inherit;background:none;border:0;cursor:pointer}
 .site-nav a:hover,.site-nav button:hover,.site-nav a.active{background:#e9f1ea;color:var(--green-dark)}
+.site-nav a.btn{background:var(--green);color:#fff;padding:7px 14px;margin-left:4px}
+.site-nav a.btn:hover{background:var(--green-dark);color:#fff}
+.site-nav a.btn{margin-left:auto}
+/* Right side of the header: Halal seal + Urdu calligraphy */
+.brand-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.brand-right .seal{height:var(--logo-h);width:auto;display:block}
+.brand-right .calligraphy{height:var(--logo-h);width:auto;max-width:100%;display:block}
+.urdu-brand{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.urdu-brand small{white-space:nowrap}
+.nav-bar{border-top:1px solid var(--line);background:#f1f6f1}
+.nav-bar .container{padding-top:3px;padding-bottom:3px}
+@media(max-width:900px){.brand-right .seal{display:none}.brand-right .calligraphy{height:40px}}
+@media(max-width:640px){.brand-right{display:none}.menu-toggle{margin-left:auto!important}}
+@media(max-width:560px){.header-main{flex-wrap:nowrap}.brand img{height:44px}.brand-text strong{font-size:.9rem}.brand-text small{display:none}}
 .menu-toggle{display:none;margin-left:auto;background:none;border:2px solid var(--green);color:var(--green);border-radius:6px;padding:6px 12px;font:inherit;cursor:pointer}
 @media(max-width:820px){
-  .menu-toggle{display:block}
+  .menu-toggle{display:block;margin-left:0}
+  .nav-bar{background:#fff}
+  .site-nav a.btn{margin-left:0}
   .site-nav{display:none;width:100%;flex-direction:column;align-items:stretch;margin:0}
   .site-nav.open{display:flex}
 }
@@ -53,15 +69,24 @@ input,select,textarea{width:100%;padding:10px 12px;border:1px solid #b9c5bc;bord
 
 /* Hero with the tracker */
 .hero{background:var(--green-dark);color:#fff;padding:56px 0 64px;border-bottom:6px solid var(--gold)}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
 .hero h1{color:#fff;font-size:clamp(2rem,5vw,3.1rem);max-width:15em}
 .hero p{max-width:36em;color:#d5e6da;font-size:1.1rem}
+.ayah-card{border:1px solid rgba(226,192,103,.55);border-radius:12px;padding:24px 26px;background:rgba(255,255,255,.035);text-align:center}
+.hero .ayah-reference{max-width:none;margin:0 0 14px;color:#efcf75;font-size:.78rem;letter-spacing:.08em;text-align:center}
+.hero .ayah-arabic{max-width:none;margin:0 0 18px;color:#f5dc8a;font-family:"Noto Naskh Arabic","Noto Nastaliq Urdu",serif;font-size:clamp(1.4rem,2vw,1.9rem);line-height:2;text-align:center}
+.ayah-meanings{border-top:1px solid rgba(226,192,103,.45);padding-top:12px;text-align:left}
+.hero .ayah-meanings p{max-width:none;margin:0 0 12px;color:#d5e6da;font-size:.9rem;line-height:1.65}
+.hero .ayah-meanings p[dir="rtl"]{font-family:Georgia,"Times New Roman",serif;text-align:right;font-size:.95rem;font-weight:600;line-height:1.9}
+.ayah-meanings strong{color:#efcf75}
 .tracker{display:flex;max-width:640px;margin-top:24px;background:#fff;border-radius:8px;padding:6px;box-shadow:0 0 0 3px var(--gold)}
 .tracker input{border:0;padding:14px 16px;font-size:1.1rem;min-width:0;flex:1;background:transparent}
 .tracker input:focus{outline:none}
 @media(max-width:560px){.tracker{flex-direction:column;gap:6px}}
+@media(max-width:900px){.hero-layout{grid-template-columns:1fr;gap:32px}}
 
 /* Content blocks */
-section.block{padding:36px 0}
+section.block{padding-top:36px;padding-bottom:36px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:16px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
 .card.halal{border-top:5px solid var(--green)} .card.haram{border-top:5px solid var(--red)} .card.mashbooh{border-top:5px solid var(--gold)}

@@ -17,11 +17,13 @@
   <div class="panel" style="max-width:none;margin:16px 0">
     <h2 style="margin-top:0">Estimate your fee</h2>
     <div id="estimator">
+      <label>What do you need?</label>
+      <label style="font-weight:400;display:inline-block;margin-right:20px"><input type="radio" name="mode" value="registration" checked style="width:auto"> New registration</label>
+      <label style="font-weight:400;display:inline-block"><input type="radio" name="mode" value="renewal" style="width:auto"> Renewal</label>
       <div class="row">
         <div><label for="products">Number of products</label><input id="products" type="number" min="1" value="5"></div>
-        <div><label for="days">Audit days</label><input id="days" type="number" min="1" value="1"></div>
+        <div><label for="audits">Number of audits</label><input id="audits" type="number" min="1" value="1"></div>
       </div>
-      <label><input id="logo" type="checkbox" style="width:auto"> Include Halal logo licence</label>
     </div>
     <div class="alert success fee-total" id="estimate"></div>
     <small>Indicative rates. The final amount is confirmed after your application is reviewed.</small>

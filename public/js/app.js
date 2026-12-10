@@ -49,7 +49,7 @@ async function currentUser() {
 function renderChrome(user) {
   const here = location.pathname.replace(/\/$/, "") || "/";
   const link = (href, text) => `<a href="${href}" class="${here === href ? "active" : ""}">${text}</a>`;
-  const items = [link("/", "Home"), link("/about", "About"), link("/pricing", "Pricing"), link("/track", "Track certificate"), link("/apply", "Apply online")];
+  const items = [link("/", "Home"), link("/about", "About Us"), link("/pricing", "Pricing"), link("/track", "Track"), link("/apply", "Apply online")];
   if (user) {
     items.push(link("/dashboard", "My applications"));
     if (user.role === "admin") items.push(link("/admin", "Admin")); // only the company ever sees this link
@@ -68,9 +68,18 @@ function renderChrome(user) {
       <div class="container header-main">
         <a href="/" class="brand"><img src="/images/logo.jpeg" alt="${esc(COMPANY.name)} logo">
           <span class="brand-text"><strong>${esc(COMPANY.name)}</strong><small>${esc(COMPANY.tagline)}</small></span></a>
+        <div class="brand-right">
+          <div class="urdu-brand" lang="ur" dir="rtl">
+            <img class="calligraphy" src="/images/halal-rizq-khidmaat-urdu.jpeg" alt="حلال رزق خدمات (ایل ایل پی)">
+            <small>حلال سرٹیفیکیشن خدمات</small>
+          </div>
+          <img class="seal" src="/images/stamp.jpeg" alt="Halal seal">
+        </div>
         <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+      <div class="nav-bar"><div class="container">
         <nav class="site-nav" id="site-nav" aria-label="Main">${items.join("")}</nav>
-      </div>`;
+      </div></div>`;
     document.getElementById("menu-toggle").onclick = (e) => {
       const open = document.getElementById("site-nav").classList.toggle("open");
       e.currentTarget.setAttribute("aria-expanded", open);
@@ -99,7 +108,7 @@ function renderChrome(user) {
         </div>
         <div>
           <h3>Quick links</h3>
-          <p><a href="/about">About us</a><br><a href="/pricing">Pricing</a><br><a href="/track">Track certificate</a><br><a href="/apply">Apply online</a></p>
+          <p><a href="/about">About Us</a><br><a href="/pricing">Pricing</a><br><a href="/track">Track certificate</a><br><a href="/apply">Apply online</a></p>
         </div>
       </div>
       <div class="container footer-bottom">&copy; ${new Date().getFullYear()} ${esc(COMPANY.name)}. All rights reserved.</div>`;

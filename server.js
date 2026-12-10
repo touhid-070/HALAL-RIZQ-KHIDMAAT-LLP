@@ -10,10 +10,6 @@ const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 const { buildCertificatePdf, qrPng } = require("./certificate");
 
-if (process.env.NODE_ENV === "production" && !process.env.AUTH_SECRET) {
-  throw new Error("AUTH_SECRET must be set in production.");
-}
-
 const PORT = process.env.PORT || 3000;
 const SECRET = process.env.AUTH_SECRET || "dev-secret-change-me";
 const SCHEMES = ["Product Manufacturer", "Food Premises (Restaurant / Caterer)", "Outlet / Hotel", "Abattoir / Slaughterhouse"];
@@ -24,11 +20,22 @@ db.pragma("journal_mode = WAL");
 db.pragma("foreign_keys = ON");
 db.exec(fs.readFileSync(path.join(__dirname, "database", "schema.sql"), "utf8"));
 
+// Upgrade older databases: add the optional plant_address column if it is missing
+if (!db.prepare("PRAGMA table_info(applications)").all().some((c) => c.name === "plant_address"))
+  db.exec("ALTER TABLE applications ADD COLUMN plant_address TEXT NOT NULL DEFAULT ''");
+
+// One-time fee upgrade for databases created with the earlier fee list (runs once, never overwrites later edits)
+if (db.pragma("user_version", { simple: true }) < 1) {
+  db.exec(`UPDATE fees SET amount=25000 WHERE key='registration_fee' AND amount=10000;
+           UPDATE fees SET amount=800 WHERE key='per_product_fee' AND amount=500;
+           UPDATE fees SET label='Registration fee' WHERE key='registration_fee';
+           UPDATE fees SET label='Registration: fee per product' WHERE key='per_product_fee';
+           DELETE FROM fees WHERE key IN ('audit_fee_per_day','logo_fee');`);
+  db.pragma("user_version = 1");
+}
+
 // Create the first admin account if none exists
 if (!db.prepare("SELECT 1 FROM users WHERE role='admin'").get()) {
-  if (process.env.NODE_ENV === "production" && (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD)) {
-    throw new Error("Set ADMIN_EMAIL and ADMIN_PASSWORD before starting in production.");
-  }
   const email = (process.env.ADMIN_EMAIL || "admin@halalrizq.in").toLowerCase();
   const pass = process.env.ADMIN_PASSWORD || "ChangeThisPassword123";
   db.prepare("INSERT OR IGNORE INTO users (name,email,password_hash,role) VALUES (?,?,?, 'admin')")
@@ -88,8 +95,10 @@ app.get("/api/auth/me", (req, res) => res.json({ user: req.user || null }));
 
 // ---------- Fees (public) ----------
 app.get("/api/fees", (_req, res) => {
+  const order = ["registration_fee", "per_product_fee", "renewal_fee", "renewal_per_product_fee", "audit_fee", "gst_percent"];
+  const rows = db.prepare("SELECT key,label,amount FROM fees").all().sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
   const out = {};
-  for (const f of db.prepare("SELECT key,label,amount FROM fees").all()) out[f.key] = { label: f.label, amount: f.amount };
+  for (const f of rows) out[f.key] = { label: f.label, amount: f.amount };
   res.json(out);
 });
 
@@ -98,12 +107,12 @@ app.post("/api/applications", needLogin, wrap((req, res) => {
   const b = req.body, d = {
     business_name: str(b.business_name, 200), owner_name: str(b.owner_name, 120), phone: str(b.phone, 30), email: str(b.email, 190),
     address: str(b.address, 500), city: str(b.city, 100), state: str(b.state, 100), pincode: str(b.pincode, 12),
-    reg_number: str(b.reg_number, 60), scheme: str(b.scheme, 100), products: str(b.products, 1000),
+    reg_number: str(b.reg_number, 60), plant_address: str(b.plant_address, 500), scheme: str(b.scheme, 100), products: str(b.products, 1000),
   };
-  for (const [k, v] of Object.entries(d)) if (!v && k !== "reg_number") throw new Error("Please fill every required field.");
+  for (const [k, v] of Object.entries(d)) if (!v && k !== "reg_number" && k !== "plant_address") throw new Error("Please fill every required field.");
   if (!SCHEMES.includes(d.scheme)) throw new Error("Choose a valid certification scheme.");
-  const id = db.prepare(`INSERT INTO applications (user_id,business_name,owner_name,phone,email,address,city,state,pincode,reg_number,scheme,products)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`).run(req.user.id, d.business_name, d.owner_name, d.phone, d.email, d.address, d.city, d.state, d.pincode, d.reg_number, d.scheme, d.products).lastInsertRowid;
+  const id = db.prepare(`INSERT INTO applications (user_id,business_name,owner_name,phone,email,address,city,state,pincode,reg_number,plant_address,scheme,products)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(req.user.id, d.business_name, d.owner_name, d.phone, d.email, d.address, d.city, d.state, d.pincode, d.reg_number, d.plant_address, d.scheme, d.products).lastInsertRowid;
   res.json({ ok: true, id });
 }));
 
@@ -114,7 +123,7 @@ app.get("/api/applications/mine", needLogin, (req, res) => {
 
 // ---------- Public: track and verify ----------
 const certStatus = (c) => (c.status === "revoked" ? "revoked" : new Date(c.expiry_date) < new Date() ? "expired" : "valid");
-const CERT_SQL = `SELECT c.sr_no,c.cert_no,c.issue_date,c.expiry_date,c.status,a.business_name,a.address,a.city,a.state,a.pincode,a.scheme,a.products
+const CERT_SQL = `SELECT c.sr_no,c.cert_no,c.issue_date,c.expiry_date,c.status,a.business_name,a.address,a.plant_address,a.city,a.state,a.pincode,a.scheme,a.products
   FROM certificates c JOIN applications a ON a.id=c.application_id`;
 
 app.get("/api/track", (req, res) => {

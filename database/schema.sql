@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS applications (
   state         TEXT NOT NULL,
   pincode       TEXT NOT NULL,
   reg_number    TEXT NOT NULL DEFAULT '',      -- GST / FSSAI (optional)
+  plant_address TEXT NOT NULL DEFAULT '',      -- plant / factory address if different (optional)
   scheme        TEXT NOT NULL,
   products      TEXT NOT NULL,
   status        TEXT NOT NULL DEFAULT 'pending'
@@ -52,8 +53,9 @@ CREATE TABLE IF NOT EXISTS fees (
   amount REAL NOT NULL
 );
 INSERT OR IGNORE INTO fees (key,label,amount) VALUES
-  ('registration_fee','Registration fee per year',10000),
-  ('per_product_fee','Fee per product',500),
-  ('audit_fee_per_day','Audit fee per auditor per day',1000),
-  ('logo_fee','Halal logo licence per year (optional)',20000),
+  ('registration_fee','Registration fee',25000),
+  ('per_product_fee','Registration: fee per product',800),
+  ('renewal_fee','Renewal fee',20000),
+  ('renewal_per_product_fee','Renewal: fee per product',500),
+  ('audit_fee','Audit fee (per audit)',2000),
   ('gst_percent','GST percent',18);
